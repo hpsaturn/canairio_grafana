@@ -1,0 +1,7 @@
+.bash_history
+.cache
+.local
+.mongoai_server.log
+.venv
+.viminfo
+chat_history.json

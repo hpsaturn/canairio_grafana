@@ -1,0 +1,171 @@
+{
+  "dashboard": {
+    "title": "Air Quality Station: D29ESP32DE725BE",
+    "tags": [
+      "air-quality",
+      "canairio",
+      "station"
+    ],
+    "timezone": "browser",
+    "panels": [
+      {
+        "title": "PM2.5 Concentration",
+        "type": "timeseries",
+        "targets": [
+          {
+            "query": "SELECT mean(\"pm25\") FROM \"fixed_stations_01\" WHERE \"name\" = 'D29ESP32DE725BE' AND $timeFilter GROUP BY time($__interval) fill(null)",
+            "rawQuery": true
+          }
+        ],
+        "gridPos": {
+          "h": 8,
+          "w": 12,
+          "x": 0,
+          "y": 0
+        },
+        "fieldConfig": {
+          "defaults": {
+            "color": {
+              "mode": "palette-classic"
+            },
+            "unit": "\u00b5g/m\u00b3",
+            "min": 0
+          }
+        }
+      },
+      {
+        "title": "PM10 Concentration",
+        "type": "timeseries",
+        "targets": [
+          {
+            "query": "SELECT mean(\"pm10\") FROM \"fixed_stations_01\" WHERE \"name\" = 'D29ESP32DE725BE' AND $timeFilter GROUP BY time($__interval) fill(null)",
+            "rawQuery": true
+          }
+        ],
+        "gridPos": {
+          "h": 8,
+          "w": 12,
+          "x": 12,
+          "y": 0
+        },
+        "fieldConfig": {
+          "defaults": {
+            "color": {
+              "mode": "palette-classic"
+            },
+            "unit": "\u00b5g/m\u00b3",
+            "min": 0
+          }
+        }
+      },
+      {
+        "title": "Temperature",
+        "type": "timeseries",
+        "targets": [
+          {
+            "query": "SELECT mean(\"tmp\") FROM \"fixed_stations_01\" WHERE \"name\" = 'D29ESP32DE725BE' AND $timeFilter GROUP BY time($__interval) fill(null)",
+            "rawQuery": true
+          }
+        ],
+        "gridPos": {
+          "h": 8,
+          "w": 12,
+          "x": 0,
+          "y": 8
+        },
+        "fieldConfig": {
+          "defaults": {
+            "color": {
+              "mode": "palette-classic"
+            },
+            "unit": "celsius",
+            "min": -10
+          }
+        }
+      },
+      {
+        "title": "Humidity",
+        "type": "timeseries",
+        "targets": [
+          {
+            "query": "SELECT mean(\"hum\") FROM \"fixed_stations_01\" WHERE \"name\" = 'D29ESP32DE725BE' AND $timeFilter GROUP BY time($__interval) fill(null)",
+            "rawQuery": true
+          }
+        ],
+        "gridPos": {
+          "h": 8,
+          "w": 12,
+          "x": 12,
+          "y": 8
+        },
+        "fieldConfig": {
+          "defaults": {
+            "color": {
+              "mode": "palette-classic"
+            },
+            "unit": "percent",
+            "min": 0,
+            "max": 100
+          }
+        }
+      },
+      {
+        "title": "CO2 Concentration",
+        "type": "timeseries",
+        "targets": [
+          {
+            "query": "SELECT mean(\"co2\") FROM \"fixed_stations_01\" WHERE \"name\" = 'D29ESP32DE725BE' AND $timeFilter GROUP BY time($__interval) fill(null)",
+            "rawQuery": true
+          }
+        ],
+        "gridPos": {
+          "h": 8,
+          "w": 12,
+          "x": 0,
+          "y": 16
+        },
+        "fieldConfig": {
+          "defaults": {
+            "color": {
+              "mode": "palette-classic"
+            },
+            "unit": "ppm",
+            "min": 0
+          }
+        }
+      },
+      {
+        "title": "Battery Level",
+        "type": "timeseries",
+        "targets": [
+          {
+            "query": "SELECT mean(\"bat\") FROM \"fixed_stations_01\" WHERE \"name\" = 'D29ESP32DE725BE' AND $timeFilter GROUP BY time($__interval) fill(null)",
+            "rawQuery": true
+          }
+        ],
+        "gridPos": {
+          "h": 8,
+          "w": 12,
+          "x": 12,
+          "y": 16
+        },
+        "fieldConfig": {
+          "defaults": {
+            "color": {
+              "mode": "palette-classic"
+            },
+            "unit": "percent",
+            "min": 0,
+            "max": 100
+          }
+        }
+      }
+    ],
+    "time": {
+      "from": "now-6h",
+      "to": "now"
+    }
+  },
+  "folderId": 0,
+  "overwrite": false
+}
